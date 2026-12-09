@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>grebe.is — coming soon</title>
+  <meta name="description" content="grebe.is — something new is surfacing soon.">
+  <meta property="og:title" content="grebe.is">
+  <meta property="og:description" content="Something new is surfacing soon.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230f2a33'/><path d='M22 62 Q50 46 78 62' stroke='%23e8b04b' stroke-width='7' fill='none' stroke-linecap='round'/></svg>">
+  <style>
+    :root {
+      --deep: #0b1f26;
+      --mid: #123540;
+      --ink: #eef3f1;
+      --muted: #8fa9a8;
+      --accent: #e8b04b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 120%, var(--mid) 0%, var(--deep) 60%);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    main { position: relative; z-index: 2; padding: 2rem; }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(3.5rem, 13vw, 8rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    h1 span { color: var(--accent); font-style: italic; }
+    p {
+      margin-top: 1.5rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: clamp(0.85rem, 2.2vw, 1rem);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .water {
+      position: fixed;
+      left: 50%;
+      bottom: 14vh;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      z-index: 1;
+    }
+    .ring {
+      position: absolute;
+      left: 0; top: 0;
+      width: 40px; height: 10px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      animation: ripple 7.5s cubic-bezier(.2,.6,.3,1) infinite;
+    }
+    .ring:nth-child(2) { animation-delay: 2.5s; }
+    .ring:nth-child(3) { animation-delay: 5s; }
+    @keyframes ripple {
+      0%   { transform: translate(-50%, -50%) scale(1);  opacity: 0; }
+      8%   { opacity: .7; }
+      100% { transform: translate(-50%, -50%) scale(22); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring { animation: none; opacity: .25; }
+      .ring:nth-child(2) { transform: translate(-50%, -50%) scale(6); opacity: .15; }
+      .ring:nth-child(3) { transform: translate(-50%, -50%) scale(12); opacity: .08; }
+    }
+    footer {
+      position: fixed;
+      bottom: 1.25rem;
+      width: 100%;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: .6;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>grebe<span>.is</span></h1>
+    <p>Surfacing soon</p>
+  </main>
+  <div class="water" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <footer>&copy; <span id="y">2026</span> grebe.is</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
