@@ -3,63 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>grebe.is — coming soon</title>
-  <meta name="description" content="grebe.is — something new is surfacing soon.">
-  <meta property="og:title" content="grebe.is">
-  <meta property="og:description" content="Something new is surfacing soon.">
+  <title>Julian — grebe.is</title>
+  <meta name="description" content="Julian builds software: Android apps, TV interfaces and data tools.">
+  <meta property="og:title" content="Julian — grebe.is">
+  <meta property="og:description" content="Android apps, TV interfaces and data tools.">
+  <meta property="og:url" content="https://grebe.is/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230f2a33'/><path d='M22 62 Q50 46 78 62' stroke='%23e8b04b' stroke-width='7' fill='none' stroke-linecap='round'/></svg>">
   <style>
     :root {
       --deep: #0b1f26;
       --mid: #123540;
+      --card: #10303a;
+      --line: #1f4955;
       --ink: #eef3f1;
       --muted: #8fa9a8;
       --accent: #e8b04b;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(ellipse at 50% 120%, var(--mid) 0%, var(--deep) 60%);
+      background: var(--deep);
       color: var(--ink);
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* top bar */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 0;
+      font-size: .9rem;
+    }
+    nav .mark { font-family: var(--serif); font-size: 1.25rem; text-decoration: none; }
+    nav .mark span { color: var(--accent); font-style: italic; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul a { color: var(--muted); text-decoration: none; }
+    nav ul a:hover { color: var(--ink); }
+    @media (max-width: 480px) {
+      nav { flex-wrap: wrap; gap: .5rem 1rem; }
+      nav ul { gap: 1rem; font-size: .85rem; }
+      .hero { padding: 4rem 0 6rem; }
+      .project { padding: 1.35rem; }
+    }
+
+    /* hero */
+    .hero {
+      position: relative;
+      padding: 7rem 0 8rem;
       overflow: hidden;
-      text-align: center;
     }
-    main { position: relative; z-index: 2; padding: 2rem; }
-    h1 {
+    .hero h1 {
+      font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(3.5rem, 13vw, 8rem);
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      line-height: 1.02;
       letter-spacing: -0.03em;
-      line-height: 1;
     }
-    h1 span { color: var(--accent); font-style: italic; }
-    p {
-      margin-top: 1.5rem;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: clamp(0.85rem, 2.2vw, 1rem);
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
+    .hero h1 em { color: var(--accent); }
+    .hero p {
+      margin-top: 1.75rem;
+      max-width: 34rem;
+      font-size: 1.15rem;
       color: var(--muted);
     }
-    .water {
-      position: fixed;
-      left: 50%;
-      bottom: 14vh;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      z-index: 1;
-    }
+    .water { position: absolute; right: 12%; bottom: 3.5rem; width: 0; height: 0; pointer-events: none; }
     .ring {
-      position: absolute;
-      left: 0; top: 0;
+      position: absolute; left: 0; top: 0;
       width: 40px; height: 10px;
       border: 1.5px solid var(--accent);
       border-radius: 50%;
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-50%, -50%);
       opacity: 0;
       animation: ripple 7.5s cubic-bezier(.2,.6,.3,1) infinite;
     }
@@ -67,35 +85,158 @@
     .ring:nth-child(3) { animation-delay: 5s; }
     @keyframes ripple {
       0%   { transform: translate(-50%, -50%) scale(1);  opacity: 0; }
-      8%   { opacity: .7; }
-      100% { transform: translate(-50%, -50%) scale(22); opacity: 0; }
+      8%   { opacity: .6; }
+      100% { transform: translate(-50%, -50%) scale(16); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ring { animation: none; opacity: .25; }
-      .ring:nth-child(2) { transform: translate(-50%, -50%) scale(6); opacity: .15; }
-      .ring:nth-child(3) { transform: translate(-50%, -50%) scale(12); opacity: .08; }
+      html { scroll-behavior: auto; }
+      .ring { animation: none; opacity: .2; }
+      .ring:nth-child(2) { transform: translate(-50%, -50%) scale(5); opacity: .12; }
+      .ring:nth-child(3) { transform: translate(-50%, -50%) scale(10); opacity: .06; }
     }
-    footer {
-      position: fixed;
-      bottom: 1.25rem;
-      width: 100%;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 0.75rem;
+
+    /* sections */
+    section { padding: 4rem 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .projects { display: grid; gap: 1.25rem; }
+    .project {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .project h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; }
+    .project .kind { font-size: .8rem; color: var(--muted); }
+    .project p { margin-top: .6rem; color: #c7d6d4; }
+    .project ul { margin-top: 1rem; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+    .project ul li { margin: .2rem 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .tag {
+      font-size: .75rem;
+      padding: .2rem .65rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
       color: var(--muted);
-      opacity: .6;
-      z-index: 2;
+    }
+    .project .link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: .9rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project .link:hover { text-decoration: underline; }
+
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; }
+    .stack h3 { font-size: .95rem; font-weight: 600; margin-bottom: .4rem; }
+    .stack p { font-size: .95rem; color: var(--muted); }
+
+    .elsewhere a {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .elsewhere a:hover { border-color: var(--accent); }
+
+    footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>grebe<span>.is</span></h1>
-    <p>Surfacing soon</p>
-  </main>
-  <div class="water" aria-hidden="true">
-    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="wrap">
+    <nav>
+      <a class="mark" href="/">grebe<span>.is</span></a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="https://github.com/JulianS4K">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <h1>Hi, I'm Julian.<br>I <em>build</em> things.</h1>
+      <p>Android apps, TV interfaces and data tools: small, focused software that does one job well and keeps your data where it belongs.</p>
+      <div class="water" aria-hidden="true">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <header>
+            <h3>Helm</h3>
+            <span class="kind">Android app</span>
+          </header>
+          <p>A private, on-device control center for your phone and your day. Helm watches first and restricts later: it tracks screen time, lets you log your life, and sends you a self-written newsletter.</p>
+          <ul>
+            <li>Per-app screen time, launch counts and a 7-day view</li>
+            <li>One logger for mood, habits, sleep, steps, workouts and money</li>
+            <li>Daily app limits and recurring focus windows</li>
+            <li><strong>The Dispatch</strong>: an automatic daily or weekly digest of it all</li>
+            <li>No servers, no accounts, no cloud</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Health Connect</span>
+          </div>
+          <a class="link" href="https://github.com/JulianS4K/tester">View on GitHub →</a>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>Trakt TV for Raspberry Pi</h3>
+            <span class="kind">TV interface</span>
+          </header>
+          <p>A 10-foot Trakt interface you host on a Raspberry Pi and show fullscreen on the TV. A small Node server proxies the Trakt API, so your secrets and tokens never leave the device.</p>
+          <ul>
+            <li>Sign in on the TV with device OAuth</li>
+            <li>Browse trending, popular and anticipated shows and movies in D-pad rows</li>
+            <li>Search, details, watchlist and watch history</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">Raspberry Pi</span><span class="tag">Chromium kiosk</span>
+          </div>
+          <a class="link" href="https://github.com/JulianS4K/tester/tree/main/pi">View on GitHub →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>What I work with</h2>
+      <div class="stack">
+        <div><h3>Apps</h3><p>Kotlin, Jetpack Compose, Android TV</p></div>
+        <div><h3>Web</h3><p>TypeScript, React, Node.js</p></div>
+        <div><h3>Backend</h3><p>Python, FastAPI, Supabase / Postgres</p></div>
+        <div><h3>Tooling</h3><p>APIs, automation, MCP servers, AI agents</p></div>
+      </div>
+    </section>
+
+    <section class="elsewhere">
+      <h2>Elsewhere</h2>
+      <a href="https://github.com/JulianS4K">github.com/JulianS4K</a>
+    </section>
+
+    <footer>&copy; <span id="y">2026</span> Julian · grebe.is</footer>
   </div>
-  <footer>&copy; <span id="y">2026</span> grebe.is</footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
